@@ -2,7 +2,7 @@ import { useState } from "react";
 import "./App.css";
 
 import SignInPage from "./pages/signIn.jsx";
-import SignUpPage from "./pages/signup.jsx";
+import SignUpPage from "./pages/signUp.jsx";
 
 function App() {
   const [page, setPage] = useState(() => {
