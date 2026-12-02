@@ -1,25 +1,46 @@
-import { useState } from "react";
+
 import "./App.css";
 
 import SignInPage from "./pages/signIn.jsx";
 import SignUpPage from "./pages/signUp.jsx";
+import ErrorPage from "./pages/error.jsx";
+
+import {
+  createBrowserRouter,
+  RouterProvider,
+  Link,
+} from "react-router-dom";
 
 function App() {
-  const [page, setPage] = useState(() => {
-    return window.location.pathname.toLowerCase() === "/signin"
-      ? "signin"
-      : "signup";
-  });
+  const myRouter = createBrowserRouter([
+    {
+      path: "/",
+      element: (
+        <div className="flex justify-center items-center min-h-screen">
+          <Link to="/login" className="p-2 m-5 bg-primary text-white">
+            Login
+          </Link>
 
-  return (
-    <>
-      {page === "signin" ? (
-        <SignInPage onNavigateSignUp={() => setPage("signup")} />
-      ) : (
-        <SignUpPage onNavigateSignIn={() => setPage("signin")} />
-      )}
-    </>
-  );
+          |
+
+          <Link to="/register" className="p-2 m-5 bg-primary text-white">
+            Register
+          </Link>
+        </div>
+      ),
+      errorElement: <ErrorPage />,
+    },
+    {
+      path: "/login",
+      element: <SignInPage />,
+    },
+    {
+      path: "/register",
+      element: <SignUpPage />,
+    },
+  ]);
+
+  return <RouterProvider router={myRouter} />;
 }
 
 export default App;
