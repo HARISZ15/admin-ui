@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import "./App.css";
 
@@ -15,13 +14,9 @@ function App() {
   return (
     <>
       {page === "signin" ? (
-        <SignInPage
-          onNavigateSignUp={() => setPage("signup")}
-        />
+        <SignInPage onNavigateSignUp={() => setPage("signup")} />
       ) : (
-        <SignUpPage
-          onNavigateSignIn={() => setPage("signin")}
-        />
+        <SignUpPage onNavigateSignIn={() => setPage("signin")} />
       )}
     </>
   );
